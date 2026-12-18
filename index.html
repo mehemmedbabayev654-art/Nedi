@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açılır...</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #0b0f19;
+      color: #e6edf7;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .box {
+      text-align: center;
+      padding: 24px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #38bdf8;
+      animation: pulse 1.1s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.45); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="status">
+    <div class="dot"></div>
+    <div>Yüklənir... Davam etmək üçün ekrana toxun</div>
+  </div>
+
+  <audio id="mySound" src="ses.mp3" preload="auto"></audio>
+
+  <script>
+    const audio = document.getElementById("mySound");
+    const statusBox = document.getElementById("status");
+    let started = false;
+
+    function triggerSound() {
+      if (started) return;
+      started = true;
+
+      audio.volume = 1.0;
+      audio.play().then(() => {
+        statusBox.innerHTML = "<div>Hazırdır.</div>";
+      }).catch(() => {
+        started = false;
+      });
+    }
+
+    window.addEventListener("pointerdown", triggerSound, { passive: true });
+    window.addEventListener("keydown", triggerSound, { passive: true });
+  </script>
+</body>
+</html>
